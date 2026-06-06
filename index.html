@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Day 2026 – CSI Quiz</title>
+  <meta name="description" content="An exciting KBC-style quiz for CSI Open Day 2026 with 20 questions on tech, science, and general knowledge." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== INTRO SCREEN ===== -->
+  <div id="intro-screen" class="screen active">
+    <div class="stars"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="intro-content">
+      <img src="CSI-Logo.jpg" alt="CSI JSS STU Student Branch" class="intro-logo" />
+      <div class="intro-badge">OPEN DAY 2026 · CSI – JSS STU</div>
+      <h1 class="intro-title">
+        <span class="gold-text">QUIZ</span>
+        <span class="white-text">MANIA</span>
+      </h1>
+      <p class="intro-subtitle">Kaun Banega Mastermind?</p>
+      <div class="intro-divider"></div>
+      <p class="intro-desc">20 Questions · Easy Level · General Knowledge &amp; Technology</p>
+      <button id="start-btn" class="cta-btn" onclick="startQuiz()">
+        <span class="btn-text">START PLAYING</span>
+        <span class="btn-glow"></span>
+      </button>
+    </div>
+    <div class="intro-bottom-glow"></div>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="game-screen" class="screen">
+    <div class="stars"></div>
+    <div class="game-layout">
+
+      <!-- CENTER: Main Game -->
+      <div class="game-center">
+        <!-- Header -->
+        <div class="game-header">
+          <div class="header-brand">
+            <img src="CSI-Logo.jpg" alt="CSI Logo" class="header-logo-img" />
+            <div class="header-text">
+              <div class="header-logo">QUIZ MANIA</div>
+              <div class="header-event">OPEN DAY 2026</div>
+            </div>
+          </div>
+          <div class="lifelines-row">
+            <button class="lifeline-btn" id="ll-50" onclick="use5050()" title="50:50">
+              <span class="ll-icon">50:50</span>
+            </button>
+            <button class="lifeline-btn" id="ll-skip" onclick="useSkip()" title="Skip">
+              <span class="ll-icon">⏭ SKIP</span>
+            </button>
+            <button class="lifeline-btn" id="ll-hint" onclick="useHint()" title="Hint">
+              <span class="ll-icon">💡 HINT</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Number + Timer -->
+        <div class="question-meta">
+          <div class="q-number" id="q-number">Question 1 of 20</div>
+          <div class="timer-wrap">
+            <svg class="timer-svg" viewBox="0 0 80 80">
+              <circle class="timer-bg" cx="40" cy="40" r="35"/>
+              <circle class="timer-ring" id="timer-ring" cx="40" cy="40" r="35"/>
+            </svg>
+            <span class="timer-text" id="timer-text">30</span>
+          </div>
+        </div>
+
+        <!-- Question Box -->
+        <div class="question-card" id="question-card">
+          <div class="q-category" id="q-category">TECHNOLOGY</div>
+          <p class="q-text" id="q-text">Loading question…</p>
+        </div>
+
+        <!-- Hint Banner -->
+        <div class="hint-banner" id="hint-banner"></div>
+
+        <!-- Answer Options -->
+        <div class="options-grid" id="options-grid">
+          <button class="option-btn" id="opt-A" onclick="selectOption('A')"><span class="opt-label">A</span><span class="opt-text" id="opt-A-text"></span></button>
+          <button class="option-btn" id="opt-B" onclick="selectOption('B')"><span class="opt-label">B</span><span class="opt-text" id="opt-B-text"></span></button>
+          <button class="option-btn" id="opt-C" onclick="selectOption('C')"><span class="opt-label">C</span><span class="opt-text" id="opt-C-text"></span></button>
+          <button class="option-btn" id="opt-D" onclick="selectOption('D')"><span class="opt-label">D</span><span class="opt-text" id="opt-D-text"></span></button>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+          <div class="stat-pill green-pill"><span id="stat-correct">0</span> Correct</div>
+          <div class="stat-pill red-pill"><span id="stat-wrong">0</span> Wrong</div>
+          <div class="stat-pill gray-pill"><span id="stat-skipped">0</span> Skipped</div>
+        </div>
+      </div>
+
+    </div><!-- end game-layout -->
+  </div><!-- end game-screen -->
+
+  <!-- ===== RESULT SCREEN ===== -->
+  <div id="result-screen" class="screen">
+    <div class="stars"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="result-content">
+      <img src="CSI-Logo.jpg" alt="CSI Logo" class="result-logo" />
+      <div class="result-trophy" id="result-trophy">🏆</div>
+      <h2 class="result-title" id="result-title">CONGRATULATIONS!</h2>
+      <div class="result-subtitle" id="result-subtitle">You are a true mastermind!</div>
+      <div class="result-stats">
+        <div class="rs-item"><div class="rs-num green" id="rs-correct">0</div><div class="rs-label">Correct</div></div>
+        <div class="rs-item"><div class="rs-num red" id="rs-wrong">0</div><div class="rs-label">Wrong</div></div>
+        <div class="rs-item"><div class="rs-num gray" id="rs-skipped">0</div><div class="rs-label">Skipped</div></div>
+      </div>
+      <button class="cta-btn" onclick="restartQuiz()">
+        <span class="btn-text">PLAY AGAIN</span>
+        <span class="btn-glow"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAYS ===== -->
+  <div class="overlay-flash" id="flash-correct">✔ CORRECT!</div>
+  <div class="overlay-flash wrong" id="flash-wrong">✘ WRONG!</div>
+
+  <!-- Confirm Lock Dialog -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-box">
+      <p class="modal-q" id="modal-question-text"></p>
+      <p class="modal-selected">Your Answer: <strong id="modal-answer"></strong></p>
+      <p class="modal-confirm-text">Are you sure you want to lock this answer?</p>
+      <div class="modal-btns">
+        <button class="modal-btn confirm" onclick="confirmAnswer()">🔒 LOCK IT IN</button>
+        <button class="modal-btn cancel" onclick="cancelAnswer()">← CHANGE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
